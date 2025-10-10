@@ -99,7 +99,7 @@ public class EdytorGUI extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(comboFont, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -124,7 +124,7 @@ public class EdytorGUI extends javax.swing.JFrame {
                 .addComponent(btnWytnij)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnWklej)
-                .addContainerGap(18, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -210,28 +210,23 @@ public class EdytorGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 private void inicjalizujDane() {
-    // Czcionki systemowe
     GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
     String[] fonts = ge.getAvailableFontFamilyNames();
     comboFont.setModel(new DefaultComboBoxModel<>(fonts));
 
-    // Rozmiary czcionek
-    String[] sizes = {"8", "10", "12", "14", "16", "18", "20", "24", "28", "32"};
+    String[] sizes = {"8", "9", "10", "11", "12", "14", "16", "18", "20", "22", "24", "26", "28", "36", "48", "72",};
     comboSize.setModel(new DefaultComboBoxModel<>(sizes));
     comboSize.setSelectedItem("12");
 
-    // Ustawienia koloru domyślnego
     panelKolorTekstu.setBackground(Color.BLACK);
     panelKolorTla.setBackground(Color.WHITE);
     textArea.setForeground(Color.BLACK);
     textArea.setBackground(Color.WHITE);
 
-    // Checkbox zawijania
     checkWrap.setSelected(false);
     textArea.setLineWrap(false);
     textArea.setWrapStyleWord(true);
 
-    // Dodanie akcji
     dodajAkcje();
     
     textArea.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
@@ -259,18 +254,15 @@ private void inicjalizujDane() {
 }
 private void dodajAkcje() {
 
-    // ====== MENU ======
     menuOtworz.addActionListener(e -> otworzPlik());
     menuZapisz.addActionListener(e -> zapiszPlik());
     menuZakoncz.addActionListener(e -> System.exit(0));
 
-    // ====== Formatowanie ======
     comboFont.addActionListener(e -> ustawCzcionke());
     comboSize.addActionListener(e -> ustawCzcionke());
     btnBold.addActionListener(e -> ustawCzcionke());
     btnItalic.addActionListener(e -> ustawCzcionke());
 
-    // ====== Kolory ======
     panelKolorTekstu.addMouseListener(new MouseAdapter() {
         public void mouseClicked(MouseEvent e) {
             Color nowy = JColorChooser.showDialog(null, "Wybierz kolor czcionki", panelKolorTekstu.getBackground());
@@ -291,10 +283,8 @@ private void dodajAkcje() {
         }
     });
 
-    // ====== Zawijanie tekstu ======
     checkWrap.addActionListener(e -> textArea.setLineWrap(checkWrap.isSelected()));
 
-    // ====== Kopiuj / Wytnij / Wklej ======
     btnKopiuj.addActionListener(e -> textArea.copy());
     btnWytnij.addActionListener(e -> textArea.cut());
     btnWklej.addActionListener(e -> textArea.paste());
@@ -390,7 +380,6 @@ private void zapiszPlik() {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labelZnakow;
     private javax.swing.JMenuItem menuOtworz;
